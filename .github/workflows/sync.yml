@@ -1,0 +1,32 @@
+name: Sync data from visatide.com
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # daily, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the CSV files
+        run: |
+          set -euo pipefail
+          for f in express-entry-draws.csv uk-going-rates.csv; do
+            curl -fsSL --retry 3 "https://visatide.com/data/$f" -o "data/$f.new"
+            # refuse empty or header-only downloads
+            if [ "$(wc -l < "data/$f.new")" -lt 10 ]; then echo "too few rows in $f"; exit 1; fi
+            mv "data/$f.new" "data/$f"
+          done
+      - name: Commit if anything changed
+        run: |
+          git config user.name "visatide-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "Data update $(date -u +%Y-%m-%d)"
+          git push

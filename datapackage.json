@@ -1,0 +1,50 @@
+{
+  "name": "visatide-open-data",
+  "title": "VisaTide open immigration data",
+  "homepage": "https://visatide.com/open-data/",
+  "description": "Every Canada Express Entry round of invitations since 2015 and the UK Skilled Worker going rates table, as CSV, rebuilt from the official publications.",
+  "licenses": [
+    {"name": "OGL-Canada-2.0", "path": "https://open.canada.ca/en/open-government-licence-canada", "title": "Open Government Licence – Canada"},
+    {"name": "OGL-UK-3.0", "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", "title": "Open Government Licence v3.0"}
+  ],
+  "resources": [
+    {
+      "name": "express-entry-draws",
+      "path": "data/express-entry-draws.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "sources": [{"title": "IRCC: Express Entry rounds of invitations", "path": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html"}],
+      "licenses": [{"name": "OGL-Canada-2.0", "path": "https://open.canada.ca/en/open-government-licence-canada"}],
+      "schema": {"fields": [
+        {"name": "draw_number", "type": "integer"},
+        {"name": "date", "type": "date"},
+        {"name": "round_name", "type": "string"},
+        {"name": "category", "type": "string"},
+        {"name": "invitations", "type": "integer"},
+        {"name": "crs_cutoff", "type": "integer"},
+        {"name": "tie_break_rule", "type": "string"}
+      ]}
+    },
+    {
+      "name": "uk-going-rates",
+      "path": "data/uk-going-rates.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "sources": [{"title": "UK Home Office: Immigration Rules Appendix Skilled Occupations", "path": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-occupations"}],
+      "licenses": [{"name": "OGL-UK-3.0", "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"}],
+      "schema": {"fields": [
+        {"name": "soc_code", "type": "string"},
+        {"name": "title", "type": "string"},
+        {"name": "table", "type": "string"},
+        {"name": "going_rate_gbp_year", "type": "number"},
+        {"name": "going_rate_gbp_hour", "type": "number"},
+        {"name": "p70_gbp_year", "type": "number"},
+        {"name": "p80_gbp_year", "type": "number"},
+        {"name": "p90_gbp_year", "type": "number"},
+        {"name": "phd_relevant", "type": "string"}
+      ]}
+    }
+  ]
+}
